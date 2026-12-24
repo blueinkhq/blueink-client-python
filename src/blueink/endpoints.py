@@ -41,6 +41,7 @@ class TEMPLATES:
     RETRIEVE = "/templates/${template_id}/"
     UPDATE = "/templates/${template_id}/"
     DELETE = "/templates/${template_id}/"
+    VALIDATE = "/templates/${template_id}/validate/"
     CREATE_PREPARATION_SESSION = "/templates/preparation_session/"
 
 

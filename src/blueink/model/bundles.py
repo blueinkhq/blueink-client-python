@@ -190,10 +190,13 @@ class EnvelopeTemplateFieldValue(BaseModel):
 
     key: str
     initial_value: str
+    document_key: Optional[str] = None
 
     @classmethod
-    def create(cls, key, initial_value, **kwargs):
-        obj = EnvelopeTemplateFieldValue(key=key, initial_value=initial_value, **kwargs)
+    def create(cls, key, initial_value, document_key=None, **kwargs):
+        obj = EnvelopeTemplateFieldValue(
+            key=key, initial_value=initial_value, document_key=document_key, **kwargs
+        )
         return obj
 
 

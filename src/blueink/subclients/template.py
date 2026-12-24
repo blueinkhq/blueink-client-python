@@ -91,6 +91,21 @@ class TemplateSubClient(SubClient):
         url = self.build_url(endpoints.TEMPLATES.DELETE, template_id=template_id)
         return self._requests.delete(url)
 
+    def validate(self, template_id: str) -> NormalizedResponse:
+        """Validate a Document Template.
+
+        Returns every validation message explaining why this template cannot be
+        used, or an empty list when the template is valid.
+
+        Args:
+            template_id:
+
+        Returns:
+            NormalizedResponse object
+        """
+        url = self.build_url(endpoints.TEMPLATES.VALIDATE, template_id=template_id)
+        return self._requests.get(url)
+
     def create_preparation_session(self, data: dict) -> NormalizedResponse:
         """Create an embedded template preparation session.
 
