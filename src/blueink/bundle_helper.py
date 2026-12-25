@@ -498,13 +498,15 @@ class BundleHelper:
         )
 
     def add_envelope_template_field_value(
-        self, key: str, initial_value: str, **additional_data
+        self, key: str, initial_value: str, document_key: str = None, **additional_data
     ):
         """Add a field value to the envelope template.
 
         Args:
             key: Field key in the envelope template
             initial_value: Initial value for the field
+            document_key: Optional document key (documents[].key) to disambiguate
+                a field key shared across multiple documents in the template
             additional_data: Optional additional kwargs
 
         Raises:
@@ -516,7 +518,10 @@ class BundleHelper:
             )
 
         field_val = EnvelopeTemplateFieldValue.create(
-            key=key, initial_value=initial_value, **additional_data
+            key=key,
+            initial_value=initial_value,
+            document_key=document_key,
+            **additional_data,
         )
         self._envelope_template.add_field_value(field_val)
 

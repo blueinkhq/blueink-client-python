@@ -579,6 +579,32 @@ class TestBundleHelper(TestCase):
 
         self.assert_not_in("tag_values", compiled_bundle)
 
+    def test_envelope_template_field_value_with_document_key(self):
+        """Test that document_key is serialized on envelope template field values"""
+        bh = BundleHelper(label="Contract", is_test=True)
+        bh.set_envelope_template(template_id="T-abc123")
+        bh.add_envelope_template_field_value(
+            key="f001", initial_value="ACME", document_key="doc-1"
+        )
+
+        payload = bh.as_data_for_envelope_template()
+        field_val = payload["envelope_template"]["field_values"][0]
+        self.assert_equal(field_val["key"], "f001")
+        self.assert_equal(field_val["initial_value"], "ACME")
+        self.assert_equal(field_val["document_key"], "doc-1")
+
+    def test_envelope_template_field_value_without_document_key(self):
+        """Test that document_key is omitted from envelope template field values when unset"""
+        bh = BundleHelper(label="Contract", is_test=True)
+        bh.set_envelope_template(template_id="T-abc123")
+        bh.add_envelope_template_field_value(key="f001", initial_value="ACME")
+
+        payload = bh.as_data_for_envelope_template()
+        field_val = payload["envelope_template"]["field_values"][0]
+        self.assert_equal(field_val["key"], "f001")
+        self.assert_equal(field_val["initial_value"], "ACME")
+        self.assert_not_in("document_key", field_val)
+
 
 class TestImportedDocument(TestCase):
     def test_create_with_file_b64(self):

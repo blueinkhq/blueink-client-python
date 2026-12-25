@@ -565,6 +565,34 @@ class TestClientEndpoints(TestCase):
         )
         self.assert_equal(url, f"{self.BASE_URL}/templates/T-abc123/")
 
+    def test_template_validate_url(self):
+        client = self._client()
+        url = client.templates.build_url(
+            endpoints.TEMPLATES.VALIDATE, template_id="T-abc123"
+        )
+        self.assert_equal(url, f"{self.BASE_URL}/templates/T-abc123/validate/")
+
+    def test_envelope_template_field_value_document_key(self):
+        bh = BundleHelper(label="Contract", is_test=True)
+        bh.set_envelope_template(template_id="T-abc123")
+        bh.add_envelope_template_field_value(
+            key="f001", initial_value="ACME", document_key="doc-1"
+        )
+        payload = bh.as_data_for_envelope_template()
+        field_val = payload["envelope_template"]["field_values"][0]
+        self.assert_equal(field_val["key"], "f001")
+        self.assert_equal(field_val["initial_value"], "ACME")
+        self.assert_equal(field_val["document_key"], "doc-1")
+
+        bh_without = BundleHelper(label="Contract", is_test=True)
+        bh_without.set_envelope_template(template_id="T-abc123")
+        bh_without.add_envelope_template_field_value(key="f001", initial_value="ACME")
+        payload_without = bh_without.as_data_for_envelope_template()
+        field_val_without = payload_without["envelope_template"]["field_values"][0]
+        self.assert_equal(field_val_without["key"], "f001")
+        self.assert_equal(field_val_without["initial_value"], "ACME")
+        self.assert_not_in("document_key", field_val_without)
+
     def test_event_type_includes_doc_template_events(self):
         values = EVENT_TYPE.values()
         self.assert_equal(EVENT_TYPE.EVENT_DOC_TEMPLATE_CREATED, "doc_template_created")
